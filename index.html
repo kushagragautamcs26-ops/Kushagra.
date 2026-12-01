@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase — Shop Smart. Live Better.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#101827;background:#f6f8fc}
+.top{background:#071b3b;color:#fff;padding:12px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:14px}
+header{background:white;padding:18px 5%;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-bottom:1px solid #e7eaf0}
+.logo{font-size:30px;font-weight:800;color:#111827}.logo span{color:#1262d4}
+.search{flex:1;min-width:200px;display:flex}.search input{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:30px;font-size:16px}
+nav{background:white;padding:14px 5%;display:flex;gap:26px;overflow:auto;border-bottom:1px solid #e5e7eb}nav a{color:#26354a;text-decoration:none;white-space:nowrap;font-weight:600}
+.hero{margin:20px 2%;padding:40px 5%;border-radius:22px;background:linear-gradient(120deg,#dce9ff,#8bb7ff);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:280px}
+.hero h1{font-size:clamp(32px,5vw,58px);margin:0 0 12px;max-width:600px}.hero p{font-size:22px;font-weight:700;color:#183b78}.hero .visual{font-size:clamp(60px,10vw,120px);filter:drop-shadow(0 8px 12px #5b7799)}
+button{background:#0958c9;color:white;border:0;padding:12px 18px;border-radius:12px;font-weight:bold;cursor:pointer}button:hover{background:#073f93}
+.section{padding:20px 4%}.section h2{margin:8px 0 20px}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.category,.product{background:white;border:1px solid #e3e8f0;border-radius:16px;padding:18px;text-align:center;box-shadow:0 3px 12px #0b234008}
+.category .emoji{font-size:42px}.category{cursor:pointer}.category:hover{border-color:#3478e5}
+.product .emoji{font-size:65px;min-height:100px;display:flex;align-items:center;justify-content:center}.product{text-align:left}.product h3{font-size:17px}
+.price{font-size:19px;font-weight:bold}.old{color:#8993a2;text-decoration:line-through;font-size:14px;margin-right:8px}.tag{display:inline-block;background:#16a34a;color:white;padding:5px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.product button{width:100%;margin-top:12px}.banner{margin:25px 4%;padding:30px;background:#261060;color:white;border-radius:18px;font-size:25px;text-align:center}
+footer{text-align:center;padding:25px;background:#071b3b;color:white;margin-top:30px}
+#cart{font-weight:bold;white-space:nowrap}.empty{display:none;text-align:center;padding:20px}
+@media(max-width:600px){.hero{padding:25px;min-height:auto}.hero .visual{font-size:60px}.hero p{font-size:17px}.top{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="top"><span>🚚 Free Shipping on Orders Above ₹999</span><span>↻ Easy 7 Days Return</span><span>🔒 Secure Payments</span></div>
+<header><div class="logo">🛍️ Shop<span>Ease</span></div>
+<div class="search"><input id="search" placeholder="Search for products..." aria-label="Search products"></div>
+<div id="cart">🛒 Cart: <span id="count">0</span></div></header>
+<nav><a href="#">Home</a><a href="#products">Electronics</a><a href="#categories">Fashion</a><a href="#products">Home & Living</a><a href="#products">Beauty</a><a href="#products">Sports</a></nav>
+<section class="hero"><div><h1>Big Savings.<br>Bigger Smiles.</h1><p>Up to 70% OFF on Top Brands</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div><div class="visual">🎧 📱 👟 ⌚</div></section>
+<section class="section" id="categories"><h2>Shop by Category</h2><div class="categories">
+<div class="category" onclick="filterCategory('Electronics')"><div class="emoji">💻</div>Electronics</div><div class="category" onclick="filterCategory('Fashion')"><div class="emoji">👕</div>Fashion</div><div class="category" onclick="filterCategory('Accessories')"><div class="emoji">🎧</div>Accessories</div><div class="category" onclick="filterCategory('Home')"><div class="emoji">🛋️</div>Home & Living</div><div class="category" onclick="filterCategory('Beauty')"><div class="emoji">🧴</div>Beauty & Care</div><div class="category" onclick="filterCategory('Sports')"><div class="emoji">⚽</div>Sports</div><div class="category" onclick="filterCategory('Bags')"><div class="emoji">🎒</div>Bags</div><div class="category" onclick="filterCategory('all')"><div class="emoji">✨</div>All Products</div>
+</div></section>
+<section class="section" id="products"><h2>Trending Products</h2><div class="products" id="productGrid"></div><div id="empty" class="empty">No products found.</div></section>
+<div class="banner">Get Your Dream Gadgets at <strong style="color:#ffdc22">Best Prices!</strong></div>
+<footer>© 2026 ShopEase · Shop Smart. Live Better.</footer>
+<script>
+const items=[
+{name:'Wireless Earbuds',cat:'Electronics',emoji:'🎧',price:2999,old:3999},
+{name:'Smartwatch',cat:'Electronics',emoji:'⌚',price:2999,old:4999},
+{name:'Sports Shoes',cat:'Fashion',emoji:'👟',price:2099,old:2999},
+{name:'Backpack',cat:'Bags',emoji:'🎒',price:1299,old:1999},
+{name:'Headphones',cat:'Accessories',emoji:'🎧',price:2099,old:3499},
+{name:'Laptop',cat:'Electronics',emoji:'💻',price:45999,old:59999},
+{name:'T-Shirt',cat:'Fashion',emoji:'👕',price:799,old:1199},
+{name:'Air Fryer',cat:'Home',emoji:'🍳',price:3999,old:5999},
+{name:'Skin Care Set',cat:'Beauty',emoji:'🧴',price:999,old:1499},
+{name:'Football',cat:'Sports',emoji:'⚽',price:599,old:899}
+];
+let cart=0,category='all';
+function draw(){const q=document.getElementById('search').value.toLowerCase();const filtered=items.filter(x=>(category==='all'||x.cat===category)&&x.name.toLowerCase().includes(q));const grid=document.getElementById('productGrid');grid.innerHTML=filtered.map(x=>`<div class="product"><span class="tag">${Math.round((1-x.price/x.old)*100)}% OFF</span><div class="emoji">${x.emoji}</div><h3>${x.name}</h3><div class="price"><span class="old">₹${x.old.toLocaleString('en-IN')}</span>₹${x.price.toLocaleString('en-IN')}</div><button onclick="addCart()">🛒 Add to Cart</button></div>`).join('');document.getElementById('empty').style.display=filtered.length?'none':'block'}
+function addCart(){cart++;document.getElementById('count').textContent=cart}
+function filterCategory(c){category=c;draw();document.getElementById('products').scrollIntoView({behavior:'smooth'})}
+document.getElementById('search').addEventListener('input',draw);draw();
+</script>
+</body></html>
